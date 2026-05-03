@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Clock & Date</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 100px;
+    font-size: 35px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Current Time & Date (UTC)</h1>
+
+<div id="clock"></div>
+<div id="date"></div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    // Time
+    let h = now.getUTCHours();
+    let m = now.getUTCMinutes();
+    let s = now.getUTCSeconds();
+
+    // Add leading zeros
+    m = m < 10 ? "0"+m : m;
+    s = s < 10 ? "0"+s : s;
+
+    document.getElementById("clock").innerHTML = "Time: " + h + ":" + m + ":" + s;
+
+    // Date
+    let year = now.getUTCFullYear();
+    let month = now.getUTCMonth() + 1;
+    let day = now.getUTCDate();
+
+    document.getElementById("date").innerHTML = "Date: " + year + "-" + month + "-" + day;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
+`
